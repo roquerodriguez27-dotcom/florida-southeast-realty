@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import RecruitingCalculator from "@/components/RecruitingCalculator";
 
 export const metadata: Metadata = {
-  title: "Join Our Team",
+  title: "100% Commission · $495 Per Closed Side · Join FSR",
   description:
-    "Explore agent opportunities with Florida Southeast Realty: flexible commission options, direct broker support, modern technology, and a confidential conversation.",
+    "Keep 100% of your commission less $495 per closed residential transaction side. No monthly or annual brokerage fees. Compare your costs and request a confidential broker conversation.",
   alternates: { canonical: "/join" },
 };
 
@@ -22,18 +22,18 @@ const BENEFITS = [
   },
   {
     number: "03",
-    title: "Company-generated opportunities",
-    body: "Website and advertising inquiries can be routed to agents based on location, experience, responsiveness, and availability. Lead volume is never guaranteed.",
+    title: "Your page. Your relationships.",
+    body: "A personalized profile on the FSR website gives clients your biography, contact details and a direct inquiry form. Inquiries through your published profile are assigned to you in the private CRM.",
   },
   {
     number: "04",
-    title: "A modern follow-up system",
-    body: "Use organized CRM workflows, saved-search activity, and AI-assisted follow-up so good opportunities are less likely to slip away.",
+    title: "An organized agent CRM",
+    body: "Use your own sign-in to view assigned contacts, save notes and manage follow-up tasks. The broker manages team access and lead assignments.",
   },
   {
     number: "05",
-    title: "Training you can use",
-    body: "Sharpen prospecting, follow-up, listing presentations, negotiation, and transaction management with practical coaching tied to real business.",
+    title: "Tools for client conversations",
+    body: "Share FSR's property search, buyer planning tools and seller resources with your clients, alongside your personalized contact page.",
   },
   {
     number: "06",
@@ -106,8 +106,8 @@ const FAQS = [
 const TECHNOLOGY = [
   ["Lead capture", "Website and advertising inquiries organized for timely response."],
   ["CRM visibility", "Contacts, notes, saved searches, and follow-up tasks in one workflow."],
-  ["AI assistance", "Draft outreach and reminders, then review them before sending."],
-  ["Personalized agent websites", "Planned agent profile pages, property search and individual lead routing, subject to IDX approval and technical availability."],
+  ["Follow-up tasks", "Keep notes and next steps with each assigned client."],
+  ["Personalized agent pages", "Broker-approved profiles with direct inquiry routing and links to FSR's shared property search."],
 ] as const;
 
 export default function JoinPage() {
@@ -123,20 +123,19 @@ export default function JoinPage() {
               Careers at Florida Southeast Realty
             </p>
             <h1 className="max-w-3xl font-display text-4xl leading-[1.05] text-sand md:text-6xl">
-              Keep more. Close more. Build a business that is yours.
+              Your business. Your commission.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sand/80 md:text-xl">
-              A tech-forward, independent South Florida brokerage for agents who want clear
-              economics, direct broker support, and fewer layers between a good opportunity and a
-              closed transaction.
+              Keep 100% of your commission, less $495 per closed residential transaction side.
+              No monthly or annual brokerage fees. Direct support from your broker.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#apply" className="rounded-sm bg-hibiscus px-6 py-3.5 text-center text-sm font-medium text-sand transition-colors hover:bg-hibiscus-dark">
                 Start a Confidential Conversation
               </a>
-              <Link href="/contact" className="rounded-sm border border-sand/30 px-6 py-3.5 text-center text-sm font-medium text-sand transition-colors hover:border-sand/60 hover:bg-white/5">
-                Contact the Broker
-              </Link>
+              <a href="#commission-calculator" className="rounded-sm border border-sand/30 px-6 py-3.5 text-center text-sm font-medium text-sand transition-colors hover:border-sand/60 hover:bg-white/5">
+                Compare Your Commission
+              </a>
             </div>
             <p className="mt-4 max-w-2xl text-xs leading-relaxed text-sand/50">
               No pressure and no obligation. Commission plans, fees, technology availability, and
@@ -160,6 +159,8 @@ export default function JoinPage() {
           ))}
         </div>
       </section>
+
+      <RecruitingCalculator />
 
       <section className="container-fsre py-20 md:py-24">
         <div className="max-w-2xl">
@@ -191,8 +192,8 @@ export default function JoinPage() {
               and closing tasks connected.
             </p>
             <div className="mt-6 border-l-2 border-brass pl-4 text-sm leading-relaxed text-ink/60">
-              Availability can vary by workflow and plan. We will tell you what is live today, what
-              is planned, and what requires a separate subscription.
+              Agent profiles link to the brokerage&apos;s shared property search. Separate branded IDX
+              sites require provider approval. Individual MLS, association and licensing costs are separate.
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -253,8 +254,8 @@ export default function JoinPage() {
             <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-hibiscus">Confidential inquiry</p>
             <h2 className="font-display text-3xl leading-tight text-ink md:text-4xl">Let&apos;s talk about what you are building.</h2>
             <p className="mt-5 leading-relaxed text-ink/70">
-              Share enough for us to understand your goals. If there is a potential fit, Roque
-              will follow up for a private conversation.
+              Share your goals and preferred time to talk. Roque will follow up privately to arrange
+              a conversation. A requested time is confirmed directly with you.
             </p>
             <div className="mt-8 rounded-sm border border-brass/30 bg-brass/10 p-5">
               <p className="font-medium text-tide">Your current brokerage will not be contacted.</p>
@@ -268,7 +269,7 @@ export default function JoinPage() {
           <LeadForm
             formName="agent-recruiting"
             submitLabel="Request a Confidential Call"
-            successMessage="Thank you for your interest. If there appears to be a mutual fit, Roque will contact you privately to schedule a conversation."
+            successMessage="Your confidential inquiry has been received. Roque will follow up privately using your contact details to arrange a conversation. Your preferred time is a request; no appointment is confirmed yet."
             hiddenContext={{ source: "join-page", inquiryType: "agent-recruiting" }}
             fields={[
               { name: "name", label: "Full Name", type: "text", required: true },
@@ -301,6 +302,20 @@ export default function JoinPage() {
               },
               { name: "current_brokerage", label: "Current Brokerage", type: "text" },
               { name: "primary_market", label: "Primary Market / Area", type: "text" },
+              { name: "license_number", label: "License Number (optional)", type: "text" },
+              {
+                name: "preferred_contact", label: "How Should Roque Reply?", type: "select",
+                options: [{ value: "email", label: "Email" }, { value: "call", label: "Phone call" }],
+              },
+              {
+                name: "interview_window", label: "Preferred Time to Talk (Eastern)", type: "select",
+                options: [
+                  { value: "weekday-morning", label: "Weekday morning" },
+                  { value: "weekday-afternoon", label: "Weekday afternoon" },
+                  { value: "weekday-evening", label: "Weekday evening" },
+                  { value: "flexible", label: "Flexible" },
+                ],
+              },
               {
                 name: "recent_production",
                 label: "Closed Sides in the Last 12 Months",

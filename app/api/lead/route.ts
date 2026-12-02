@@ -82,7 +82,16 @@ export async function POST(req: Request) {
   try {
     const fields = payload.fields;
     const supabase = createSupabasePublicClient();
-    const { data, error } = await supabase.rpc("capture_crm_lead", {
+    const { data, error } = payload.formName === "agent-profile-inquiry"
+      ? await supabase.rpc("capture_agent_inquiry", {
+        p_slug: fields.agent_slug,
+        p_full_name: fields.name.trim(),
+        p_email: fields.email.trim(),
+        p_phone: first(fields, ["phone"]),
+        p_message: fields.message.trim(),
+        p_consent: fields.contact_consent === "yes",
+      })
+      : await supabase.rpc("capture_crm_lead", {
       p_full_name: first(fields, ["name", "full_name", "first_name"]) ?? "Website visitor",
       p_email: first(fields, ["email"]),
       p_phone: first(fields, ["phone", "telephone"]),
@@ -115,14 +124,16 @@ export async function POST(req: Request) {
   }
 
   const email = first(payload.fields, ["email"]);
+  const confidential = payload.formName === "agent-recruiting";
   const [notification, webhook] = await Promise.all([
     sendBrokerNotification({
       kind: "lead",
-      title: `New ${payload.formName} website inquiry`,
+      title: confidential ? "Confidential agent recruiting inquiry" : `New ${payload.formName} website inquiry`,
       fields: payload.fields,
       replyTo: email,
+      brokerOnly: confidential,
     }),
-    sendLeadWebhook(payload.formName, payload.fields),
+    confidential ? Promise.resolve({ configured: false, delivered: false }) : sendLeadWebhook(payload.formName, payload.fields),
   ]);
 
   return NextResponse.json({

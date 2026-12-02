@@ -36,6 +36,21 @@ export function contactValidationError(formName: string, fields: Record<string, 
   if (usesFlexibleContact(formName) && !email && !phone) return "Enter an email address or phone number so Roque can follow up.";
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return "Enter a valid email address.";
   if (phone.length > 40) return "Enter a phone number with no more than 40 characters.";
+  if (formName === "agent-recruiting") {
+    if (!fields.name?.trim()) return "Enter your full name.";
+    if (!email) return "Enter an email address for your confidential inquiry.";
+    if (phone.replace(/\D/g, "").length < 7) return "Enter a phone number with at least 7 digits.";
+    if (!["active-florida", "inactive-florida", "licensing", "out-of-state"].includes(fields.license_status)) return "Choose your Florida license status.";
+    if (!["new", "1-2", "3-5", "6-10", "10-plus"].includes(fields.experience)) return "Choose your real estate experience.";
+    if (!["", "0", "1-5", "6-12", "13-24", "25-plus"].includes(fields.recent_production ?? "")) return "Choose a supported production range.";
+    if (!["", "email", "call"].includes(fields.preferred_contact ?? "")) return "Choose email or phone for your reply.";
+    if (!["", "weekday-morning", "weekday-afternoon", "weekday-evening", "flexible"].includes(fields.interview_window ?? "")) return "Choose a supported conversation window.";
+    if (!fields.goals?.trim()) return "Tell us what you are looking for in your next brokerage.";
+  }
+  if (formName === "agent-profile-inquiry") {
+    if (!fields.name?.trim() || !email || !fields.message?.trim()) return "Enter your name, email and a short message.";
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fields.agent_slug ?? "") || fields.agent_slug.length > 80) return "Choose a published agent page before sending an inquiry.";
+  }
   if (usesFlexibleContact(formName) && !email && phone.replace(/\D/g, "").length < 7) return "Enter a phone number with at least 7 digits, or use your email address.";
   if (isPlanningForm(formName)) {
     const preference = fields.preferred_contact ?? "";

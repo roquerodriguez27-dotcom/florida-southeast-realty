@@ -8,6 +8,8 @@ export interface BrokerNotificationPayload {
   title: string;
   fields: Record<string, string | boolean | undefined>;
   replyTo?: string | null;
+  /** Set only by a trusted server route for confidential recruiting inquiries. */
+  brokerOnly?: boolean;
 }
 
 export interface BrokerNotificationResult {
@@ -66,7 +68,7 @@ export async function sendBrokerNotification(
       },
       body: JSON.stringify({
         from,
-        to: recipients(),
+        to: payload.brokerOnly ? [SITE.email] : recipients(),
         subject: `${safeTitle} — ${SITE.shortName}`,
         text: notificationText(payload),
         ...(payload.replyTo ? { reply_to: payload.replyTo } : {}),

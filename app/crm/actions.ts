@@ -20,10 +20,11 @@ export async function updateLead(formData: FormData) {
   const followUpAt = followUpValue ? new Date(followUpValue) : null;
   if (followUpAt && Number.isNaN(followUpAt.getTime())) throw new Error("Invalid follow-up date.");
   const supabase = await createSupabaseServerClient();
-  const { data: previous, error: readError } = await supabase.from("crm_leads").select("status,assigned_to").eq("id", id).single();
+  const { data: previous, error: readError } = await supabase.from("crm_leads").select("status,assigned_to,form_name").eq("id", id).single();
   if (readError) throw readError;
   let assignedTo = previous.assigned_to as string | null;
-  if (user.role === "broker" && formData.has("assignedTo")) {
+  if (previous.form_name === "agent-recruiting" && user.role !== "broker") throw new Error("Only the broker can manage recruiting inquiries.");
+  if (user.role === "broker" && previous.form_name !== "agent-recruiting" && formData.has("assignedTo")) {
     const requestedAssignee = emailSchema.parse(formData.get("assignedTo"));
     const { data: teamMember, error: teamError } = await supabase
       .from("crm_users")

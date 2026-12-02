@@ -31,11 +31,20 @@ try {
   for(const [label,viewport] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]] ){
     const context=await browser.newContext({viewport,acceptDownloads:true});
     const errors=[];
+    let recruitingReceipt=false, recruitingSends=0, recruitingPayload;
     await context.route('**/*',async route=>{
       const request=route.request();const url=new URL(request.url());
       const allowed=url.origin===origin && request.method()==='GET' &&
-        (/^\/(?:planning(?:\/|$)|buyer-tools(?:\/|$)|_next\/)/.test(url.pathname)||/\.(?:ico|png|webp|svg|woff2|jpg)$/.test(url.pathname));
+        (/^\/(?:join(?:\/|$)|planning(?:\/|$)|buyer-tools(?:\/|$)|_next\/)/.test(url.pathname)||/\.(?:ico|png|webp|svg|woff2|jpg)$/.test(url.pathname));
       if(allowed) return route.continue();
+      if(url.origin===origin && url.pathname==='/api/lead' && request.method()==='POST'){
+        recruitingPayload=request.postDataJSON();
+        assert.equal(recruitingPayload.formName,'agent-recruiting');
+        recruitingSends++;
+        return route.fulfill({status:recruitingReceipt?200:503,contentType:'application/json',body:JSON.stringify(recruitingReceipt
+          ? {delivered:true,stored:true,notificationConfigured:true,notificationDelivered:true}
+          : {delivered:false,stored:false,reason:'crm_storage_error'})});
+      }
       blocked++;
       // No contact/analytics POSTs or external/MLS requests leave this test browser.
       if(url.pathname==='/api/analytics')return route.fulfill({status:204,body:''});
@@ -55,6 +64,38 @@ try {
       const download=await promise;const filename=`${out}/${label}-${checks}-report.txt`;await download.saveAs(filename);
       const text=fs.readFileSync(filename,'utf8');for(const part of expected)check(text.includes(part),`download must include ${part}`);
     }
+    await go('/join');
+    const calculator=page.locator('#commission-calculator');
+    check((await calculator.innerText()).includes('+$15,050'),'recruiting example uses approved $495 per side');
+    await page.getByLabel('Commission you keep (%)',{exact:true}).fill('100');
+    check((await calculator.innerText()).includes('-$4,950'),'cheaper current plan remains an honest negative difference');
+    await page.getByLabel('Closed transaction sides',{exact:true}).fill('');
+    check((await calculator.innerText()).includes('Complete your comparison'),'blank closed sides suppress recruiting totals');
+    await page.getByRole('button',{name:'Reset to example',exact:true}).click();
+    await shot('recruiting-calculator','#commission-calculator');
+    await page.getByRole('button',{name:'Request a Confidential Call',exact:true}).click();
+    check(recruitingSends===0,'empty recruiting form cannot submit');
+    const application=page.locator('#apply');
+    await application.getByLabel('Full Name',{exact:false}).fill('Synthetic recruiting QA');
+    await application.getByLabel(/^Email/).fill('recruiting@example.test');
+    await application.getByLabel(/^Phone/).fill('7725550110');
+    await application.getByLabel('Florida License Status',{exact:false}).selectOption('active-florida');
+    await application.getByLabel('Real Estate Experience',{exact:false}).selectOption('3-5');
+    await application.getByLabel('How Should Roque Reply?',{exact:true}).selectOption('email');
+    await application.getByLabel('Preferred Time to Talk (Eastern)',{exact:true}).selectOption('weekday-morning');
+    await application.getByLabel('What Are You Looking for in Your Next Brokerage?',{exact:false}).fill('Synthetic launch test. No real applicant or messages.');
+    await application.getByRole('checkbox').check();
+    await page.getByRole('button',{name:'Request a Confidential Call',exact:true}).click();
+    await application.getByRole('button',{name:'Try Sending Again',exact:true}).waitFor();
+    check(await application.getByLabel('Full Name',{exact:false}).inputValue()==='Synthetic recruiting QA','failed recruiting delivery preserves form answers');
+    check(recruitingPayload.fields.interview_window==='weekday-morning' && recruitingPayload.fields.preferred_contact==='email','interview preferences reach recruiting payload');
+    recruitingReceipt=true;
+    await application.getByRole('button',{name:'Try Sending Again',exact:true}).click();
+    await application.getByText('Request received.',{exact:true}).waitFor();
+    check((await application.innerText()).includes('no appointment is confirmed yet'),'receipt does not imply a calendar booking');
+    check(recruitingSends===2,'only explicit recruiting submits send');
+    await shot('recruiting-receipt','#apply');
+
     await go('/buyer-tools');
     check((await scope().locator('[data-calculator="buyer-monthly-summary"]').innerText()).includes('Not calculated'),'unknown buyer inputs suppress totals');
     for(const [name,value] of [['Purchase price',120000],['Down payment',0],['Interest rate assumption',0],['Loan term',10],['Assumed annual tax',1.2],['Home insurance',100],['Flood insurance',25],['HOA / condo',50],['CDD / assessments',10],['PMI rate assumption',1.2]])await fill(name,value);

@@ -13,7 +13,7 @@ const BENEFITS = [
   {
     number: "01",
     title: "Commission options built for producers",
-    body: "100% commission plan options are available. Every brokerage, transaction, and administrative fee is reviewed with you in writing before you make a decision.",
+    body: "Keep 100% of your commission less $495 per closed residential transaction side, with no monthly or annual brokerage fees. All terms are reviewed in writing before affiliation.",
   },
   {
     number: "02",
@@ -74,7 +74,7 @@ const FAQS = [
   {
     question: "Do you offer a 100% commission plan?",
     answer:
-      "Yes, 100% commission options are available. That does not mean every cost disappears: transaction, administrative, technology, E&O, association, MLS, or third-party expenses may apply depending on the plan and your business. The exact brokerage fees and conditions are disclosed in writing before you join.",
+      "Yes. Our residential plan charges $495 per closed transaction side, with no monthly or annual brokerage fees. Individual MLS, association and licensing costs are separate. Insurance coverage and any other transaction types are reviewed in writing before affiliation.",
   },
   {
     question: "Are leads guaranteed?",
@@ -107,7 +107,7 @@ const TECHNOLOGY = [
   ["Lead capture", "Website and advertising inquiries organized for timely response."],
   ["CRM visibility", "Contacts, notes, saved searches, and follow-up tasks in one workflow."],
   ["AI assistance", "Draft outreach and reminders, then review them before sending."],
-  ["Agent insights", "A growing dashboard for client activity and business priorities."],
+  ["Personalized agent websites", "Planned agent profile pages, property search and individual lead routing, subject to IDX approval and technical availability."],
 ] as const;
 
 export default function JoinPage() {
@@ -149,9 +149,9 @@ export default function JoinPage() {
       <section className="border-b border-ink/10 bg-white">
         <div className="container-fsre grid gap-px bg-ink/10 sm:grid-cols-3">
           {[
-            ["100%", "Commission options available"],
-            ["Direct", "Broker access"],
-            ["Modern", "Marketing and follow-up"],
+            ["100%", "Commission less transaction fee"],
+            ["$495", "Per closed residential side"],
+            ["$0", "Monthly or annual brokerage fees"],
           ].map(([value, label]) => (
             <div key={label} className="bg-white px-6 py-7 text-center">
               <p className="font-display text-2xl text-tide">{value}</p>

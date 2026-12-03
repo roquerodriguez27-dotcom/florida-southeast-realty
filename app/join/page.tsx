@@ -50,6 +50,11 @@ const BENEFITS = [
     title: "Room to grow with the company",
     body: "Join an independent brokerage where strong agents can help shape systems, market coverage, and future opportunities as the team expands.",
   },
+  {
+    number: "09",
+    title: "Brokerage E&O insurance",
+    body: "Errors and omissions coverage is included for eligible real estate work performed through Florida Southeast Realty, subject to policy terms, limits, and exclusions.",
+  },
 ] as const;
 
 const STEPS = [
@@ -74,7 +79,12 @@ const FAQS = [
   {
     question: "Do you offer a 100% commission plan?",
     answer:
-      "Yes. Our residential plan charges $495 per closed transaction side, with no monthly or annual brokerage fees. Individual MLS, association and licensing costs are separate. Insurance coverage and any other transaction types are reviewed in writing before affiliation.",
+      "Yes. Our residential plan charges $495 per closed transaction side, with no monthly or annual brokerage fees. Individual MLS, association and licensing costs are separate. Terms for other transaction types are reviewed in writing before affiliation.",
+  },
+  {
+    question: "Does Florida Southeast Realty provide E&O insurance?",
+    answer:
+      "Yes. Affiliated agents are covered under the brokerage’s errors and omissions policy for eligible real estate work performed through Florida Southeast Realty, subject to the policy’s terms, limits, and exclusions. Ask the broker for coverage details before affiliating.",
   },
   {
     question: "Are leads guaranteed?",

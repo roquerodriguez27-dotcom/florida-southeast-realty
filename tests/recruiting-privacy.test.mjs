@@ -103,7 +103,7 @@ test('confidential recruiting capture and CRM row permissions', async (t) => {
         license_status: 'active-florida', experience: '3-5', recent_production: '6-12',
         current_brokerage: 'Keep this firm confidential', primary_market: 'Palm Beach County',
         goals: 'Please discuss the transaction fee privately.', preferred_contact: 'email',
-        preferred_time: 'Afternoons Eastern', contact_consent: 'yes',
+        preferred_time: 'Afternoons Eastern', contact_consent: 'yes', source: 'agent-recruiting-facebook',
       };
       const capture = () => as('anon', null, () => sql(`SELECT public.capture_crm_lead($1,$2,$3,$4,$5,$6,$7::jsonb,$8) AS saved`, [
         fields.name, fields.email, fields.phone, 'agent-recruiting', null, fields.goals, JSON.stringify(fields), true,
@@ -115,6 +115,7 @@ test('confidential recruiting capture and CRM row permissions', async (t) => {
       const lead = leads[0];
       assert.equal(lead.assigned_to, broker);
       assert.equal(lead.message, fields.goals);
+      assert.equal(lead.fields.source, 'agent-recruiting-facebook');
       assert.deepEqual(lead.fields, fields);
       const tasks = await sql('SELECT * FROM public.crm_tasks WHERE lead_id=$1', [lead.id]);
       assert.equal(tasks.length, 1);

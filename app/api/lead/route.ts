@@ -3,7 +3,7 @@ import { readSameOriginJson } from "@/lib/api/request";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { sendBrokerNotification } from "@/lib/broker-notification";
 import { z } from "zod";
-import { contactValidationError } from "@/lib/lead-contact";
+import { contactValidationError, recruitingLeadSource } from "@/lib/lead-contact";
 
 /**
  * Lead delivery seam
@@ -78,6 +78,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ delivered: false, reason: "invalid_payload" }, { status: 400 });
   }
 
+  const confidential = payload.formName === "agent-recruiting";
+  if (confidential) payload.fields.source = recruitingLeadSource(payload.fields.source);
+
   let stored = false;
   try {
     const fields = payload.fields;
@@ -124,7 +127,6 @@ export async function POST(req: Request) {
   }
 
   const email = first(payload.fields, ["email"]);
-  const confidential = payload.formName === "agent-recruiting";
   const [notification, webhook] = await Promise.all([
     sendBrokerNotification({
       kind: "lead",

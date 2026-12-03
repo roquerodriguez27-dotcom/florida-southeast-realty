@@ -180,6 +180,21 @@ test("recruiting preferences are preserved and confidential notifications skip c
   });
 });
 
+test("only the fixed Facebook recruiting source is accepted and remains private", async () => {
+  for (const [source, expected] of [
+    ["agent-recruiting-facebook", "agent-recruiting-facebook"],
+    ["arbitrary campaign with applicant@example.test", "join-page"],
+    [undefined, "join-page"],
+  ]) {
+    const h = routeHarness();
+    assert.equal((await h.submit({ source })).status, 200);
+    assert.equal(h.rpcCalls[0].args.p_fields.source, expected);
+    assert.equal(h.notifications[0].fields.source, expected);
+    assert.equal(h.notifications[0].brokerOnly, true);
+    assert.equal(h.webhooks.length, 0);
+  }
+});
+
 test("a failed, false or unavailable CRM save never reports delivery or sends notifications", async () => {
   for (const options of [
     { rpcResult: { data: false, error: null } },

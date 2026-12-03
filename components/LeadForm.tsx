@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { SITE } from "@/lib/site-config";
 import { trackSiteEvent } from "@/components/SiteAnalytics";
-import { contactValidationError, usesFlexibleContact } from "@/lib/lead-contact";
+import { contactValidationError, recruitingLeadSource, usesFlexibleContact } from "@/lib/lead-contact";
 
 export interface LeadFormField {
   name: string;
@@ -78,6 +78,10 @@ export default function LeadForm({ formName, fields, submitLabel, successMessage
     for (const field of fields) {
       if (field.hidden) continue;
       values[field.name] = String(form.get(field.name) || "").trim();
+    }
+
+    if (formName === "agent-recruiting") {
+      values.source = recruitingLeadSource(new URLSearchParams(window.location.search).get("fsr_campaign"));
     }
 
     const eventMetadata = measurement(values.requestType);

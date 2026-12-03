@@ -6,6 +6,12 @@ export const PLANNING_FORM_NAMES = [
   "planning-owner-calendar", "planning-voice-question",
 ] as const;
 
+export const FACEBOOK_RECRUITING_SOURCE = "agent-recruiting-facebook";
+
+export function recruitingLeadSource(value: unknown): string {
+  return value === FACEBOOK_RECRUITING_SOURCE ? FACEBOOK_RECRUITING_SOURCE : "join-page";
+}
+
 export function isPlanningForm(formName: string): boolean {
   return (PLANNING_FORM_NAMES as readonly string[]).includes(formName);
 }

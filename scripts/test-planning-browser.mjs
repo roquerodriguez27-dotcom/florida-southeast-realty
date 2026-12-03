@@ -64,7 +64,8 @@ try {
       const download=await promise;const filename=`${out}/${label}-${checks}-report.txt`;await download.saveAs(filename);
       const text=fs.readFileSync(filename,'utf8');for(const part of expected)check(text.includes(part),`download must include ${part}`);
     }
-    await go('/join');
+    const expectedRecruitingSource = label === 'desktop' ? 'agent-recruiting-facebook' : 'join-page';
+    await go(label === 'desktop' ? '/join?fsr_campaign=agent-recruiting-facebook' : '/join?fsr_campaign=invalid-label');
     const calculator=page.locator('#commission-calculator');
     check((await calculator.innerText()).includes('+$15,050'),'recruiting example uses approved $495 per side');
     await page.getByLabel('Commission you keep (%)',{exact:true}).fill('100');
@@ -94,6 +95,7 @@ try {
     await application.getByText('Request received.',{exact:true}).waitFor();
     check((await application.innerText()).includes('no appointment is confirmed yet'),'receipt does not imply a calendar booking');
     check(recruitingSends===2,'only explicit recruiting submits send');
+    check(recruitingPayload.fields.source===expectedRecruitingSource,'recruiting link uses only the approved Facebook source');
     await shot('recruiting-receipt','#apply');
 
     await go('/buyer-tools');

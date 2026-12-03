@@ -115,7 +115,7 @@ test('confidential recruiting capture and CRM row permissions', async (t) => {
       const lead = leads[0];
       assert.equal(lead.assigned_to, broker);
       assert.equal(lead.message, fields.goals);
-      assert.equal(lead.source, 'agent-recruiting-facebook');
+      assert.equal(lead.fields.source, 'agent-recruiting-facebook');
       assert.deepEqual(lead.fields, fields);
       const tasks = await sql('SELECT * FROM public.crm_tasks WHERE lead_id=$1', [lead.id]);
       assert.equal(tasks.length, 1);

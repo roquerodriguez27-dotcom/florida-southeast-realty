@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publishedAt": "2026-11-10T04:00:47Z",
-  "editorialUpdatedAt": "2026-11-10T04:49:04Z",
+  "editorialUpdatedAt": "2026-12-11T20:09:52.165Z",
   "topics": [
     {
       "id": "amendment-3-2026",
@@ -177,7 +177,7 @@
       },
       "appliesTo": "Citizens personal residential policies with wind coverage, subject to stated exclusions.",
       "publishedAt": "2026-11-10T04:00:47Z",
-      "editorialUpdatedAt": "2026-11-10T04:00:47Z",
+      "editorialUpdatedAt": "2026-12-11T20:09:52.165Z",
       "facts": [
         {
           "id": "flood-hazard-area",
@@ -193,6 +193,11 @@
           "id": "excluded-policies",
           "text": "Condominium unit-owner policies, tenant contents policies and policies excluding windstorm or hail are exempt from this Citizens requirement.",
           "sourceIds": ["citizens-flood"]
+        },
+        {
+          "id": "proof-at-renewal",
+          "text": "Citizens can decline to renew an affected policy if you do not provide proof of flood coverage. If your flood policy is pending at renewal, a submitted application and proof of payment can count as initial paperwork, but do not mean the coverage is active. For a new Citizens policy, the required flood coverage must be in force when the Citizens policy starts.",
+          "sourceIds": ["citizens-flood-renewal-bulletin"]
         }
       ],
       "actions": [
@@ -201,6 +206,10 @@
         },
         {
           "text": "Compare flood coverage and costs before renewal or closing."
+        },
+        {
+          "text": "If you are closing or renewing soon, ask your insurance agent what proof is due and when the flood policy will actually take effect.",
+          "href": "https://www.citizensfla.com/-/20261210-flood-coverage-required-for-policies-with-wind-coverage"
         }
       ],
       "sources": [
@@ -210,11 +219,23 @@
           "url": "https://www.citizensfla.com/flood",
           "lastSuccessfulCheckAt": "2026-11-10T03:57:34Z",
           "accessMethod": "direct"
+        },
+        {
+          "id": "citizens-flood-renewal-bulletin",
+          "label": "Citizens: December 10 flood coverage bulletin",
+          "url": "https://www.citizensfla.com/-/20261210-flood-coverage-required-for-policies-with-wind-coverage",
+          "lastSuccessfulCheckAt": "2026-12-11T20:09:38Z",
+          "accessMethod": "direct"
         }
       ]
     }
   ],
   "history": [
+    {
+      "at": "2026-12-11T20:09:52.165Z",
+      "summary": "Added Citizens’ instructions for showing flood coverage at renewal and clarified when coverage must be in force for a new policy.",
+      "topicIds": ["citizens-flood-insurance"]
+    },
     {
       "at": "2026-11-10T04:49:04Z",
       "summary": "Added the official Palm Beach County Amendment 3 estimator and its limits. The election result remains labeled unofficial; earlier source-review dates are unchanged.",

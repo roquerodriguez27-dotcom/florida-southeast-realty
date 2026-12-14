@@ -61,7 +61,6 @@ export default async function Footer() {
               <li><Link href="/testimonials" className="hover:text-sand">Client Reviews</Link></li>
               <li><Link href="/contact" className="hover:text-sand">Contact</Link></li>
               <li><Link href="/fair-housing" className="hover:text-sand">Fair Housing</Link></li>
-              <li><a href={SITE.phoneHref} className="hover:text-sand">Call {SITE.phoneDisplay}</a></li>
             </ul>
           </div>
         </div>

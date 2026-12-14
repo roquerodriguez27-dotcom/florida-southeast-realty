@@ -34,20 +34,19 @@ export default function Hero() {
             Broward County · Palm Beach County · South Florida
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-sand max-w-4xl leading-[1.04] animate-rise [animation-delay:100ms]">
-            Local expertise for your next move.
+            Sell your South Florida home with a 0.5% listing-side fee.
           </h1>
           <p className="text-sand/85 text-base md:text-lg max-w-2xl mt-5 animate-rise [animation-delay:200ms] leading-relaxed">
-            Work directly with {SITE.brokerName}, Broker and real estate professional since {SITE.brokerSince}.
-            Search South Florida homes or plan your sale with full-service representation.
+            Work directly with broker {SITE.brokerName} on pricing, marketing, negotiation, and closing.
+            Buying instead? Search homes across Palm Beach and Broward counties.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/80">
-            Seller representation with a 0.5% listing-side fee. Buyer-broker compensation and
-            other closing costs are separate; commission rates are negotiable.
+            Commission rates are negotiable. Any seller-authorized buyer-broker compensation and other closing costs are separate.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8 animate-rise [animation-delay:300ms] max-w-xl">
             <Link href="/home-valuation" className="bg-hibiscus hover:bg-hibiscus-dark text-sand font-medium text-center px-6 py-3.5 rounded-sm transition-colors">
-              Plan My Home Sale
+              Get My Free Home Valuation
             </Link>
             <Link href="/properties" className="bg-sand/10 hover:bg-sand/20 border border-sand/40 text-sand font-medium text-center px-6 py-3.5 rounded-sm transition-colors">
               Search Homes

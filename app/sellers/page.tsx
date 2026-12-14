@@ -132,11 +132,11 @@ export default function SellersPage() {
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-hibiscus">An illustrative fee example</p>
               <h2 id="seller-fee-example-heading" className="mt-2 font-display text-2xl text-ink">See the listing-side fee in dollars</h2>
               <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div><dt className="text-xs text-ink/55">Example sale price</dt><dd className="mt-1 font-display text-2xl text-tide">$600,000</dd></div>
+                <div><dt className="text-xs text-ink/55">Example sale price</dt><dd className="mt-1 font-display text-2xl text-tide">$500,000</dd></div>
                 <div><dt className="text-xs text-ink/55">Listing-side rate</dt><dd className="mt-1 font-display text-2xl text-tide">0.5%</dd></div>
-                <div><dt className="text-xs text-ink/55">Listing-side fee</dt><dd className="mt-1 font-display text-2xl text-tide">$3,000</dd></div>
+                <div><dt className="text-xs text-ink/55">Listing-side fee</dt><dd className="mt-1 font-display text-2xl text-tide">$2,500</dd></div>
               </dl>
-              <p className="mt-5 text-sm leading-relaxed text-ink/65">$600,000 × 0.005 = $3,000. This example shows the listing-side brokerage fee only. Any authorized buyer-broker compensation and other closing costs are additional. Your property&apos;s fees and services are confirmed in the written listing agreement; commission rates are negotiable.</p>
+              <p className="mt-5 text-sm leading-relaxed text-ink/65">$500,000 × 0.005 = $2,500. This example shows the listing-side brokerage fee only. Any authorized buyer-broker compensation and other closing costs are additional. Your property&apos;s fees and services are confirmed in the written listing agreement; commission rates are negotiable.</p>
             </section>
 
             <div className="mt-10 bg-keystone-dim/60 border border-ink/10 rounded-sm p-6 md:p-8">

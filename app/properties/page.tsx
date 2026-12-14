@@ -340,8 +340,20 @@ export default async function PropertiesPage({ searchParams }: Props) {
               : "South Florida home search"}
         </h1>
         <p className="text-ink/60 max-w-2xl mb-7">
-          Search current for-sale inventory across one or several areas, then narrow by price, size, property type, amenities, and map area.
-          {result.live ? " Results are supplied by the live BeachesMLS feed through the RESO Web API." : " The secure RESO connection is being finalized following MLS approval."}
+          Search one or several areas, then narrow by price, size, property type, amenities, and map area.
+          {result.live && !result.unavailable && (
+            <>
+              {" Results come from BeachesMLS and can include areas outside our Palm Beach and Broward focus. The “Last updated” date is when the MLS record changed, not when this site retrieved it. Confirm availability before scheduling a showing."}
+              {!selectedListingStatus && (
+                <>
+                  {" Results include Active, Coming Soon, and Active Under Contract listings. "}
+                  <a href={propertySearchReturnUrl({ ...params, page: undefined, listingStatus: "active" })} className="font-medium text-tide underline underline-offset-4">
+                    Show active listings only
+                  </a>
+                </>
+              )}
+            </>
+          )}
         </p>
 
         {!result.live && (

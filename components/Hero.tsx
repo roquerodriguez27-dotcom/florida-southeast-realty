@@ -34,10 +34,10 @@ export default function Hero() {
             Broward County · Palm Beach County · South Florida
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-sand max-w-4xl leading-[1.04] animate-rise [animation-delay:100ms]">
-            Sell your South Florida home with a 0.5% listing-side fee.
+            Sell your South Florida home with confidence.
           </h1>
           <p className="text-sand/85 text-base md:text-lg max-w-2xl mt-5 animate-rise [animation-delay:200ms] leading-relaxed">
-            Work directly with broker {SITE.brokerName} on pricing, marketing, negotiation, and closing.
+            Know what your home is worth and what you could keep from the sale. Work directly with broker {SITE.brokerName} from pricing and marketing through negotiation and closing.
             Buying instead? Search homes across Palm Beach and Broward counties.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/80">

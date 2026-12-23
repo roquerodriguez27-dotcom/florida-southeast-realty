@@ -1,5 +1,5 @@
 const VALUES = [
-  { value: "0.5%", label: "Listing-Side Fee" },
+  { value: "Local Broker", label: "Direct Guidance" },
   { value: "Full MLS", label: "Exposure Included" },
   { value: "Full-Service", label: "From List to Close" },
   { value: "Negotiable", label: "Commission Rates" },

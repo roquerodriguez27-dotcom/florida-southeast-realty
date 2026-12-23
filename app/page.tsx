@@ -23,9 +23,9 @@ import { FEATURED_SEARCH_MARKETS } from "@/lib/seo/search-markets";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: { absolute: "South Florida Homes & 0.5% Listing Fee | Florida Southeast Realty" },
+  title: { absolute: "South Florida Homes | Buy & Sell With Florida Southeast Realty" },
   description:
-    "Sell with a 0.5% listing-side fee or search homes in Palm Beach and Broward counties. Request a no-obligation pricing and selling-cost review from Florida Southeast Realty.",
+    "Sell with a local broker or search homes in Palm Beach and Broward counties. Request a no-obligation pricing and selling-cost review from Florida Southeast Realty.",
   alternates: { canonical: "/" },
 };
 export const revalidate = 600;

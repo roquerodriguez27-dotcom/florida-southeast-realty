@@ -6,9 +6,9 @@ import { SITE } from "@/lib/site-config";
 import { serializeJsonLd } from "@/lib/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Full-Service Home Selling | 0.5% Listing-Side Fee",
+  title: "Full-Service Home Selling | Direct Broker Guidance",
   description:
-    "Work directly with Roque Rodriguez for a personal pricing and selling-cost review, full-service representation, and a transparent 0.5% listing-side brokerage fee.",
+    "Work directly with Roque Rodriguez for a personal pricing and selling-cost review, full-service representation, and transparent, negotiable listing terms.",
   alternates: { canonical: "/sellers" },
 };
 
@@ -37,16 +37,16 @@ const INCLUDED = [
 
 const FAQS = [
   {
-    q: "What does the 0.5% listing fee mean?",
-    a: "It is Florida Southeast Realty's listing-side brokerage fee for representing the seller. It is not a statement of total transaction costs and does not include any compensation a seller may separately authorize for a buyer's broker.",
+    q: "How is the listing-side brokerage fee determined?",
+    a: "The listing-side brokerage fee is negotiated with Florida Southeast Realty and confirmed in the written listing agreement. It is not a statement of total transaction costs and does not include any compensation a seller may separately authorize for a buyer's broker.",
   },
   {
     q: "Are real estate commissions negotiable?",
     a: "Yes. Real estate commissions are negotiable and are not set by law. The exact services, fees, and terms for a property are confirmed in the written listing agreement.",
   },
   {
-    q: "Does 0.5% include buyer-broker compensation?",
-    a: "No. Any buyer-broker compensation authorized by a seller is separate from Florida Southeast Realty's 0.5% listing-side fee and is negotiable.",
+    q: "Is buyer-broker compensation included in the listing-side fee?",
+    a: "No. Any buyer-broker compensation authorized by a seller is separate from Florida Southeast Realty's listing-side fee and is negotiable.",
   },
   {
     q: "Is this a full-service listing?",
@@ -84,7 +84,7 @@ export default function SellersPage() {
             on pricing, marketing, negotiation and your path to closing. Start with a personal
             review of your home&apos;s price range and estimated selling costs.
           </p>
-          <p className="mt-5 text-lg font-medium text-brass">0.5% listing-side brokerage fee.</p>
+          <p className="mt-5 text-lg font-medium text-brass">A personalized selling plan and transparent costs.</p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sand/75">
             Commission rates are negotiable. Buyer-broker compensation, if authorized, is
             separate and negotiable; other closing costs also apply.
@@ -128,22 +128,16 @@ export default function SellersPage() {
               ))}
             </div>
 
-            <section className="mt-8 rounded-sm border border-tide/15 bg-white p-6 md:p-8" aria-labelledby="seller-fee-example-heading">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-hibiscus">An illustrative fee example</p>
-              <h2 id="seller-fee-example-heading" className="mt-2 font-display text-2xl text-ink">See the listing-side fee in dollars</h2>
-              <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div><dt className="text-xs text-ink/55">Example sale price</dt><dd className="mt-1 font-display text-2xl text-tide">$500,000</dd></div>
-                <div><dt className="text-xs text-ink/55">Listing-side rate</dt><dd className="mt-1 font-display text-2xl text-tide">0.5%</dd></div>
-                <div><dt className="text-xs text-ink/55">Listing-side fee</dt><dd className="mt-1 font-display text-2xl text-tide">$2,500</dd></div>
-              </dl>
-              <p className="mt-5 text-sm leading-relaxed text-ink/65">$500,000 × 0.005 = $2,500. This example shows the listing-side brokerage fee only. Any authorized buyer-broker compensation and other closing costs are additional. Your property&apos;s fees and services are confirmed in the written listing agreement; commission rates are negotiable.</p>
+            <section className="mt-8 rounded-sm border border-tide/15 bg-white p-6 md:p-8" aria-labelledby="seller-fee-review-heading">
+              <h2 id="seller-fee-review-heading" className="font-display text-2xl text-ink">Understand your estimated selling costs</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">Roque can walk you through the proposed listing services, negotiable brokerage fee, any separately authorized buyer-broker compensation and other closing costs. Request a free pricing and selling-cost review before deciding whether to list.</p>
             </section>
 
             <div className="mt-10 bg-keystone-dim/60 border border-ink/10 rounded-sm p-6 md:p-8">
               <h2 className="font-display text-xl text-ink mb-4">Important fee disclosures</h2>
               <ul className="space-y-4 text-sm text-ink/75 leading-relaxed">
                 <li><strong className="text-ink">Commission rates are negotiable and are not set by law.</strong> The exact brokerage fee and services are confirmed in a written listing agreement.</li>
-                <li><strong className="text-ink">Buyer-broker compensation is separate.</strong> If a seller authorizes compensation to a buyer&apos;s broker, that amount is separately negotiable and is not included in the 0.5% listing-side fee.</li>
+                <li><strong className="text-ink">Buyer-broker compensation is separate.</strong> If a seller authorizes compensation to a buyer&apos;s broker, that amount is separately negotiable and is not included in the listing-side brokerage fee.</li>
                 <li>Other transaction costs can apply depending on the property and transaction. Nothing on this page is a listing agreement or a guarantee of a particular sale price, timeline, or result.</li>
               </ul>
             </div>
@@ -153,7 +147,7 @@ export default function SellersPage() {
 
       <section className="container-fsre py-8 md:py-14 max-w-4xl">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-hibiscus mb-2">Seller FAQ</p>
-        <h2 className="font-display text-3xl text-ink mb-7">Questions about the 0.5% listing fee</h2>
+        <h2 className="font-display text-3xl text-ink mb-7">Questions about selling your home</h2>
         <div className="divide-y divide-ink/10 border-y border-ink/10">
           {FAQS.map((item) => (
             <details key={item.q} className="group py-5">

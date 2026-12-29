@@ -8,7 +8,7 @@ import { useSavedListings } from "@/components/useSavedListings";
 
 const NAV = [
   { href: "/properties", label: "Search Homes" },
-  { href: "/sellers", label: "Sell for 0.5%" },
+  { href: "/sellers", label: "Sell Your Home" },
   { href: "/communities", label: "Communities" },
   { href: "/planning", label: "Planning Tools" },
   { href: "/research", label: "Research" },

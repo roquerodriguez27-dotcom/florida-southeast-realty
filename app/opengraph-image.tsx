@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 980 }}>
           <div style={{ display: "flex", fontSize: 68, lineHeight: 1.05, fontWeight: 600 }}>
-            Search smarter. Research deeper. Sell for 0.5%.
+            Search smarter. Research deeper. Sell with confidence.
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "#d8ddd7" }}>
             South Florida real estate · Broward County · Palm Beach County

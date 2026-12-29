@@ -54,11 +54,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Florida Southeast Realty | South Florida Homes & 0.5% Listing Fee",
+    default: "Florida Southeast Realty | South Florida Homes & Local Broker Guidance",
     template: "%s | Florida Southeast Realty",
   },
   description:
-    "Search South Florida real estate, research neighborhoods, and sell with Florida Southeast Realty's 0.5% listing-side fee. Serving Palm Beach and Broward County communities.",
+    "Search South Florida real estate, research neighborhoods, and sell with direct guidance from Florida Southeast Realty. Serving Palm Beach and Broward County communities.",
   applicationName: SITE.shortName,
   manifest: "/manifest.webmanifest",
   openGraph: {
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: SITE.shortName,
     title: "Florida Southeast Realty | Search, Research, Buy & Sell in South Florida",
     description:
-      "South Florida homes, neighborhood research, buyer due diligence, and full-service seller representation with a 0.5% listing-side fee.",
+      "South Florida homes, neighborhood research, buyer due diligence, and full-service seller representation and direct broker guidance.",
     url: SITE.url,
     locale: "en_US",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Florida Southeast Realty" }],
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Florida Southeast Realty",
-    description: "Search South Florida homes, research neighborhoods, and sell for a 0.5% listing-side fee.",
+    description: "Search South Florida homes, research neighborhoods, and sell with confidence and direct broker guidance.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -116,7 +116,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         },
         areaServed: SITE.serviceAreas.map((name) => ({ "@type": "Place", name: `${name}, Florida` })),
         founder: { "@id": brokerId },
-        priceRange: "0.5% listing-side fee; commissions negotiable",
       },
       {
         "@type": "Person",

@@ -24,7 +24,7 @@ const PRINCIPLES = [
   },
   {
     title: "A clear seller fee",
-    body: "Florida Southeast Realty advertises a 0.5% listing-side brokerage fee. Commission rates are negotiable, and any buyer-broker compensation is separate and negotiable.",
+    body: "Florida Southeast Realty discusses listing-side brokerage fees and services with each seller. Commission rates are negotiable, and any buyer-broker compensation is separate and negotiable.",
   },
 ];
 

@@ -41,7 +41,7 @@ export const RESEARCH_RESOURCES = [
     title: "Florida crime data",
     source: "Florida Department of Law Enforcement",
     body: "Use official incident-based reporting data for objective research. We do not label neighborhoods as safe or unsafe.",
-    href: "https://www.fdle.state.fl.us/CJAB/FIBRS",
+    href: "https://www.fdle.state.fl.us/crime-public-safety/crime-data/florida-incident-based-report-reporting-system-fibrs",
   },
   {
     title: "Walkability & transportation",
@@ -59,7 +59,7 @@ export const RESEARCH_RESOURCES = [
     title: "Broward school locator",
     source: "Broward County Public Schools",
     body: "Use the district's official address locator and select the appropriate school year and grade level.",
-    href: "https://locator.browardschools.com/",
+    href: "https://www.browardschools.com/bcps-departments/strategy-innovation/demographics-enrollment-planning/find-my-school",
   },
   {
     title: "Community demographics",

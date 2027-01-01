@@ -297,7 +297,7 @@ export default function BuyerTools({ initialListing, initialTool = "cost" }: Buy
               <Input label="CDD / assessments" value={cdd} onChange={value => updateInput("cdd", value)} prefix="$" suffix="/ mo" step={25} />
               <Input label="PMI rate assumption" disabled={noPmi} value={pmiRate} onChange={value => updateInput("pmiRate", value)} suffix="% / yr" step={0.1} />
             </div>
-            <p className="text-xs text-ink/45 mt-5">Tax input is an effective annual percentage of the assumed purchase price, not a county millage rate. Use official county estimates and written insurance quotes. Supported loan terms are 1–50 whole years. Do not count an assessment twice if it is already in another entered amount.</p>
+            <p className="text-xs text-ink/45 mt-5">Tax input is an effective annual percentage of the assumed purchase price, not a county millage rate. Use official county estimates and written insurance quotes. Leave flood insurance blank until you have a quote or have confirmed that no cost applies. Supported loan terms are 1–50 whole years. Do not count an assessment twice if it is already in another entered amount.</p>
           </div>
           <CostBreakdown review={monthlyReview} />
         </section>

@@ -17,7 +17,7 @@ export default async function Footer() {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brass mb-4">Licensed Florida real estate brokerage</p>
             <p className="text-sm max-w-md leading-relaxed">
               Independent South Florida brokerage helping buyers research their move and helping
-              sellers market their homes with a 0.5% listing-side fee.
+              sellers market their homes with direct broker guidance.
             </p>
             <address className="not-italic text-sm mt-6 space-y-1 text-sand/65">
               <p>{SITE_ADDRESS_LINE}</p>
@@ -37,7 +37,7 @@ export default async function Footer() {
               <li><Link href="/homes-for-sale/broward-county" className="hover:text-sand">Broward County Homes</Link></li>
               <li><Link href="/homes-for-sale/33467" className="hover:text-sand">33467 Homes for Sale</Link></li>
               <li><Link href="/home-valuation" className="hover:text-sand">Home Valuation</Link></li>
-              <li><Link href="/sellers" className="hover:text-sand">0.5% Listing Fee</Link></li>
+              <li><Link href="/sellers" className="hover:text-sand">Sell Your Home</Link></li>
             </ul>
           </div>
 
@@ -61,7 +61,6 @@ export default async function Footer() {
               <li><Link href="/testimonials" className="hover:text-sand">Client Reviews</Link></li>
               <li><Link href="/contact" className="hover:text-sand">Contact</Link></li>
               <li><Link href="/fair-housing" className="hover:text-sand">Fair Housing</Link></li>
-              <li><a href={SITE.phoneHref} className="hover:text-sand">Call {SITE.phoneDisplay}</a></li>
             </ul>
           </div>
         </div>
@@ -82,8 +81,7 @@ export default async function Footer() {
 
         <div className="max-w-4xl text-xs text-sand/40 mt-4 space-y-2 leading-relaxed">
           <p>
-            Commission rates are not set by law and are fully negotiable. Florida Southeast
-            Realty&apos;s advertised 0.5% fee is the listing-side brokerage fee only. Any buyer-broker
+            Commission rates are not set by law and are fully negotiable. Listing-side brokerage fees and services are agreed in writing. Any buyer-broker
             compensation, if authorized by a seller, is separate and negotiable.
           </p>
           {usingSampleListings && (

@@ -17,8 +17,8 @@ const questions = [
     href: "/buyer-tools", link: "Compare the ownership costs",
   },
   {
-    question: "What does the 0.5% listing-side fee mean?",
-    answer: "Florida Southeast Realty advertises a 0.5% listing-side brokerage fee. Ask Roque for a written proposal describing the services and terms for your property. Commission rates are negotiable; any authorized buyer-broker compensation and other selling costs are separate. A net estimate should show those items individually.",
+    question: "How are listing-side brokerage fees determined?",
+    answer: "Listing-side brokerage fees and services are negotiated with each seller. Ask Roque for a written proposal describing the services and terms for your property. Commission rates are negotiable; any authorized buyer-broker compensation and other selling costs are separate. A net estimate should show those items individually.",
     href: "/sellers", link: "Review the seller service and fee",
   },
   {

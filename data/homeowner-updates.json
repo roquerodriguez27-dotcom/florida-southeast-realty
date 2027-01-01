@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publishedAt": "2026-11-10T04:00:47Z",
-  "editorialUpdatedAt": "2026-12-11T20:09:52.165Z",
+  "editorialUpdatedAt": "2027-01-01T16:09:43Z",
   "topics": [
     {
       "id": "amendment-3-2026",
@@ -169,15 +169,15 @@
     {
       "id": "citizens-flood-insurance",
       "title": "Citizens flood-insurance requirement",
-      "summary": "Citizens is expanding its flood-insurance requirement for affected new and renewing policies.",
+      "summary": "The January 1, 2027 expansion of Citizens’ flood-insurance requirement is in effect for affected new and renewing policies, regardless of dwelling value.",
       "status": {
-        "code": "scheduled",
-        "label": "2027 phase scheduled",
-        "detail": "The next phase begins January 1, 2027. Confirm your policy's requirements with your insurance agent."
+        "code": "in-effect",
+        "label": "2027 phase: January 1",
+        "detail": "The January 1, 2027 phase applies to affected new and renewing Citizens policies. Ask your insurance agent what proof is due and when your flood coverage takes effect."
       },
       "appliesTo": "Citizens personal residential policies with wind coverage, subject to stated exclusions.",
       "publishedAt": "2026-11-10T04:00:47Z",
-      "editorialUpdatedAt": "2026-12-11T20:09:52.165Z",
+      "editorialUpdatedAt": "2027-01-01T16:09:43Z",
       "facts": [
         {
           "id": "flood-hazard-area",
@@ -186,7 +186,7 @@
         },
         {
           "id": "outside-area-phase-in",
-          "text": "Outside that area, the 2026 threshold is Coverage A of at least $400,000. From January 1, 2027, the requirement covers all insured values.",
+          "text": "Outside that area, the 2026 threshold was Coverage A of at least $400,000. Since January 1, 2027, the requirement applies to affected new and renewing policies at every dwelling value.",
           "sourceIds": ["citizens-flood"]
         },
         {
@@ -217,20 +217,25 @@
           "id": "citizens-flood",
           "label": "Citizens: flood-insurance requirements",
           "url": "https://www.citizensfla.com/flood",
-          "lastSuccessfulCheckAt": "2026-11-10T03:57:34Z",
+          "lastSuccessfulCheckAt": "2027-01-01T16:09:43Z",
           "accessMethod": "direct"
         },
         {
           "id": "citizens-flood-renewal-bulletin",
           "label": "Citizens: December 10 flood coverage bulletin",
           "url": "https://www.citizensfla.com/-/20261210-flood-coverage-required-for-policies-with-wind-coverage",
-          "lastSuccessfulCheckAt": "2026-12-11T20:09:38Z",
+          "lastSuccessfulCheckAt": "2027-01-01T16:09:43Z",
           "accessMethod": "direct"
         }
       ]
     }
   ],
   "history": [
+    {
+      "at": "2027-01-01T16:09:43Z",
+      "summary": "Updated Citizens’ status to reflect the January 1, 2027 expansion for affected new and renewing policies at all dwelling values; retained exclusions and the renewal proof guidance.",
+      "topicIds": ["citizens-flood-insurance"]
+    },
     {
       "at": "2026-12-11T20:09:52.165Z",
       "summary": "Added Citizens’ instructions for showing flood coverage at renewal and clarified when coverage must be in force for a new policy.",

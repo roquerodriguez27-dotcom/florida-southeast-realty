@@ -100,9 +100,9 @@ export default async function HomeValuationPage({ searchParams }: Props) {
 
             <div className="mt-8 rounded-sm border border-tide/15 bg-white p-5 md:p-6">
               <h3 className="font-display text-xl text-ink">Full-service representation, with a clear listing-side fee</h3>
-              <p className="mt-3 text-lg font-medium text-tide">0.5% listing-side brokerage fee.</p>
+              <p className="mt-3 text-lg font-medium text-tide">Discuss personalized listing terms with your broker.</p>
               <p className="mt-3 text-sm leading-relaxed text-ink/65">If you decide to list, Florida Southeast Realty offers MLS exposure, marketing, showing coordination, negotiation and closing support. Commission rates are negotiable. Buyer-broker compensation, if authorized, is separate and negotiable; other closing costs also apply. Services and terms are confirmed in a written listing agreement.</p>
-              <Link href="/sellers" className="inline-block mt-4 text-sm font-medium text-tide underline underline-offset-4">See the selling plan and fee example</Link>
+              <Link href="/sellers" className="inline-block mt-4 text-sm font-medium text-tide underline underline-offset-4">See the selling plan</Link>
             </div>
 
             <p className="mt-6 text-sm leading-relaxed text-ink/60">A review starts a conversation. It does not create a brokerage relationship or commit you to selling your home.</p>

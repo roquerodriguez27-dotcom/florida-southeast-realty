@@ -378,3 +378,14 @@ test('unavailable search neither claims no inventory nor offers fabricated conti
   assert.match(html, /The live feed could not complete this search/);
   assert.doesNotMatch(html, /aria-label="Listing results pages"|No matching homes are available/);
 });
+
+test('MLS disclosure explains listing timestamps and links to active-only with search context', async () => {
+  const html = await renderPage({ page: 2, next: true, params: { page: '2', location: ['33467', 'Boca Raton'], pool: '1', sort: 'price-desc' } });
+  assert.match(html, /not when this site retrieved it/);
+  assert.match(html, /Active, Coming Soon, and Active Under Contract/);
+  assert.match(html, /href="\/properties\?location=33467&amp;location=Boca\+Raton&amp;pool=1&amp;sort=price-desc&amp;listingStatus=active#property-results"/);
+  const filtered = await renderPage({ params: { listingStatus: 'coming-soon' } });
+  assert.doesNotMatch(filtered, /Show active listings only/);
+  const unavailable = await renderPage({ unavailable: true });
+  assert.doesNotMatch(unavailable, /Results come from BeachesMLS/);
+});

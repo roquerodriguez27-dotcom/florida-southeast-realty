@@ -1,60 +1,64 @@
 {
   "schemaVersion": 1,
   "publishedAt": "2026-11-10T04:00:47Z",
-  "editorialUpdatedAt": "2027-01-01T16:09:43Z",
+  "editorialUpdatedAt": "2027-01-02T00:15:50Z",
   "topics": [
     {
       "id": "amendment-3-2026",
       "title": "Florida’s 2026 Amendment 3: property-tax changes",
-      "summary": "The reported vote is above the approval threshold, but official certification remains pending.",
+      "summary": "Florida’s official election results report 61.98% approval. Palm Beach County’s Property Appraiser describes the increased homestead exemptions and assessment-cap changes starting in 2027.",
       "status": {
-        "code": "unofficial-results",
-        "label": "Unofficial results",
-        "detail": "Results are not yet certified. A scheduled certification date does not establish certification."
+        "code": "guidance",
+        "label": "2027 property-tax guidance",
+        "detail": "The following guidance comes from the county property appraiser and the state election results. We have not independently reviewed the measure’s separate formal certification record. Confirm individual eligibility with your county property appraiser."
       },
       "appliesTo": "Florida owners and people establishing homestead; residence timing affects eligibility.",
       "publishedAt": "2026-11-10T04:00:47Z",
-      "editorialUpdatedAt": "2026-11-10T04:49:04Z",
+      "editorialUpdatedAt": "2027-01-02T00:15:50Z",
       "facts": [
         {
           "id": "election-result",
-          "text": "Unofficial November 3, 2026 results show 61.98% Yes, above the required 60%.",
-          "sourceIds": ["election-results", "senate-summary"]
-        },
-        {
-          "id": "certification-schedule",
-          "text": "State certification is scheduled for November 17, 2026 at 8 a.m.",
-          "sourceIds": ["election-timeline"]
+          "text": "Florida Election Watch’s official November 3, 2026 election results report 61.98% in favor of Amendment 3, above the 60% approval threshold.",
+          "sourceIds": ["election-results"]
         },
         {
           "id": "effective-date",
-          "text": "If approved, changes begin January 1, 2027. Qualifying people with permanent Florida residence as of December 31, 2026 who establish homestead could receive non-school assessed-value exemptions up to $150,000 in 2027 and $250,000 in 2028.",
-          "sourceIds": ["amendment-record", "senate-summary"]
+          "text": "Palm Beach County’s Property Appraiser says increased non-school homestead exemptions began January 1, 2027. For homeowners who established permanent Florida residency by December 31, 2026 and meet homestead requirements, the exemption is up to $150,000 in 2027 and $250,000 in 2028.",
+          "sourceIds": ["pbc-homestead"]
         },
         {
           "id": "new-resident-phase-in",
-          "text": "People establishing Florida permanent residence from January 1, 2027 who establish homestead follow a separate phase-in: initially up to $50,000, with the higher exemption potentially available from their fifth exemption year.",
-          "sourceIds": ["senate-summary"]
+          "text": "The county explains that people establishing permanent Florida residency from January 1, 2027 who qualify for homestead may receive up to $50,000 of non-school assessed-value exemption in 2027 and may qualify for the increased amount in their fifth exemption year.",
+          "sourceIds": ["pbc-homestead", "senate-summary"]
         },
         {
           "id": "assessment-cap",
-          "text": "The nonhomestead annual assessment-growth cap would fall from 10% to 5%.",
-          "sourceIds": ["senate-summary"]
+          "text": "According to the county, the annual assessment increase limit for eligible nonhomestead property fell from 10% to 5% on January 1, 2027. This does not apply to school taxes or cap the annual increase in the total tax bill. The Save Our Homes limitation for homesteaded property remains unchanged.",
+          "sourceIds": ["pbc-assessment-caps"]
         },
         {
           "id": "exemption-meaning",
-          "text": "These exemption amounts are not dollar-for-dollar tax savings and do not apply to school levies.",
-          "sourceIds": ["senate-summary"]
+          "text": "The exemption reduces taxable assessed value, not the tax bill dollar for dollar. The higher amounts apply only to non-school property taxes; qualifying school-tax exemptions remain up to $25,000.",
+          "sourceIds": ["pbc-homestead"]
         },
         {
           "id": "pbc-estimator",
           "text": "Palm Beach County's Amendment 3 calculator is intended for properties currently receiving a homestead exemption. Its figures are estimates, not an official tax calculation or a guarantee of savings. The calculator is a planning resource, not evidence of election certification.",
           "sourceIds": ["pbc-amendment-estimator"]
+        },
+        {
+          "id": "homestead-filing",
+          "text": "Palm Beach County says existing exemptions are automatically renewed when eligibility continues. If you moved or changed how title is held, a new application is required. For first-time applicants, eligibility is determined on January 1 and the ordinary application deadline is March 1; check with the county about your circumstances.",
+          "sourceIds": ["pbc-homestead"]
         }
       ],
       "actions": [
         {
           "text": "Confirm homestead eligibility and residence dates with the county property appraiser."
+        },
+        {
+          "text": "See Palm Beach County’s homestead eligibility, renewal and application guidance (including instructions for new applicants or recent movers).",
+          "href": "https://pbcpao.gov/homestead-exemption.htm"
         },
         {
           "text": "Palm Beach County owners: open the Property Appraiser's Amendment 3 estimator.",
@@ -75,9 +79,9 @@
         },
         {
           "id": "election-results",
-          "label": "Florida Election Watch: unofficial Amendment 3 results",
-          "url": "https://floridaelectionwatch.gov/CompareStateToCounty/900003",
-          "lastSuccessfulCheckAt": "2026-11-10T03:57:34Z",
+          "label": "Florida Election Watch: official 2026 amendment results",
+          "url": "https://floridaelectionwatch.gov/Amendments",
+          "lastSuccessfulCheckAt": "2027-01-02T00:15:50Z",
           "accessMethod": "official-index"
         },
         {
@@ -91,7 +95,7 @@
           "id": "senate-summary",
           "label": "Florida Senate: CS/HJR 1-F summary",
           "url": "https://www.flsenate.gov/Committees/BillSummaries/2026F/html/1",
-          "lastSuccessfulCheckAt": "2026-11-10T03:57:34Z",
+          "lastSuccessfulCheckAt": "2027-01-02T00:15:50Z",
           "accessMethod": "direct"
         },
         {
@@ -99,6 +103,20 @@
           "label": "Palm Beach County Property Appraiser: Amendment 3 estimator",
           "url": "https://pbcpao.gov/Property/Amendment3Calculator",
           "lastSuccessfulCheckAt": "2026-11-10T04:49:04Z",
+          "accessMethod": "direct"
+        },
+        {
+          "id": "pbc-homestead",
+          "label": "Palm Beach County Property Appraiser: Homestead Exemption",
+          "url": "https://pbcpao.gov/homestead-exemption.htm",
+          "lastSuccessfulCheckAt": "2027-01-02T00:15:50Z",
+          "accessMethod": "direct"
+        },
+        {
+          "id": "pbc-assessment-caps",
+          "label": "Palm Beach County Property Appraiser: Assessment Caps",
+          "url": "https://pbcpao.gov/assessment-caps.htm",
+          "lastSuccessfulCheckAt": "2027-01-02T00:15:50Z",
           "accessMethod": "direct"
         }
       ]
@@ -231,6 +249,11 @@
     }
   ],
   "history": [
+    {
+      "at": "2027-01-02T00:15:50Z",
+      "summary": "Replaced election-night wording with official reported vote results and county-attributed 2027 homeowner guidance, including exemption amounts, assessment caps and filing or renewal steps. Separate certification documentation remains unverified.",
+      "topicIds": ["amendment-3-2026"]
+    },
     {
       "at": "2027-01-01T16:09:43Z",
       "summary": "Updated Citizens’ status to reflect the January 1, 2027 expansion for affected new and renewing policies at all dwelling values; retained exclusions and the renewal proof guidance.",
